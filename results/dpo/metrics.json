@@ -1,0 +1,16 @@
+{
+  "model": "results/dpo/final",
+  "split": "countdown_test.jsonl",
+  "n": 500,
+  "accuracy": 0.714,
+  "format_rate": 0.726,
+  "max_new_tokens": 384,
+  "decoding": "greedy",
+  "timestamp": "2026-10-31 23:45:04",
+  "env": {
+    "torch": "2.13.0+cu130",
+    "cuda": true,
+    "gpu": "NVIDIA A40",
+    "slurm_job_id": "65159415"
+  }
+}
