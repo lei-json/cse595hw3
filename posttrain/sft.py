@@ -31,6 +31,6 @@ def sft_microbatch_train_step(
     """
     # TODO: your code here
     sft_loss = -torch.mean(masked_normalize(policy_log_probs,response_mask, normalize_constant, -1))/gradient_accumulation_steps
-    num_response_tokens = torch.sum(response_mask == 1)
+    num_response_tokens = torch.sum(response_mask == 1).item()
     sft_loss.backward()
     return (sft_loss, {"num_response_tokens": num_response_tokens})
