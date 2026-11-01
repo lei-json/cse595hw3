@@ -3,8 +3,8 @@
 set -eo pipefail   # (no -u: Lmod and venv scripts reference unset variables)
 mkdir -p logs        # Slurm writes job output to logs/ (see #SBATCH --output) but does not create it
 source "$(dirname "$0")/env.sh" 2>/dev/null || true   # sets COURSE_SCRATCH (activation fails the first time; fine)
-python -m venv "${COURSE_SCRATCH}/venvs/posttrain"
-source "${COURSE_SCRATCH}/venvs/posttrain/bin/activate"
-uv pip install --upgrade pip
-uv pip install -r requirements.txt -c requirements-lock.txt
+python -m venv "${HOME}/venvs/posttrain"
+source "${HOME}/venvs/posttrain/bin/activate"
+pip install --upgrade pip
+pip install -r requirements.txt -c requirements-lock.txt
 python -c "import torch, transformers; print('torch', torch.__version__, 'transformers', transformers.__version__)"

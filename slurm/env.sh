@@ -8,5 +8,5 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # avoids allocator fra
 export VLLM_USE_FLASHINFER_SAMPLER=0   # vLLM>=0.2x: FlashInfer sampler JIT-compiles and needs nvcc (absent on compute nodes)
 mkdir -p "${HF_HOME}" logs
 module load python/3.11.5   # the version the staff reference run used
-source "${COURSE_SCRATCH}/venvs/posttrain/bin/activate"
+source "${HOME}/venvs/posttrain/bin/activate"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
