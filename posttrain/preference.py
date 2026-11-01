@@ -15,7 +15,7 @@ def sequence_log_probs(token_log_probs: torch.Tensor, response_mask: torch.Tenso
     token_log_probs: (B, T); response_mask: (B, T)  ->  returns (B,)
     """
     # TODO: your code here
-    raise NotImplementedError
+    return torch.sum(token_log_probs * response_mask, dim =- 1)
 
 
 def preference_loss(
@@ -42,4 +42,20 @@ def preference_loss(
         "reward_accuracy": fraction of pairs with h > 0 (strictly)
     """
     # TODO: your code here
-    raise NotImplementedError
+    chosen_reward = beta * torch.mean(policy_chosen_logps - ref_chosen_logps)
+    rejected_reward = beta * torch.mean(policy_rejected_logps - ref_rejected_logps)
+    h = (policy_chosen_logps - ref_chosen_logps) - (policy_rejected_logps - ref_rejected_logps)
+    reward_margin = beta * torch.mean(h)
+    h_mask = torch.where(h>0, 1.0 ,0.0)
+    reward_accuracy = torch.mean(h_mask)
+    match loss_type:
+        case "dpo":
+            loss = torch.mean(-torch.nn.functional.logsigmoid(beta * h))
+            return (loss, {'chosen_reward': chosen_reward, 'rejected_reward' : rejected_reward, 'reward_margin': reward_margin, 'reward_accuracy': reward_accuracy})
+
+        case "ipo":
+            loss = torch.mean((h - 1/(2*beta))**2)
+
+            return (loss, {'chosen_reward': chosen_reward, 'rejected_reward' : rejected_reward, 'reward_margin': reward_margin, 'reward_accuracy': reward_accuracy})
+        case _:
+            raise ValueError("Unknown loss type")
