@@ -165,6 +165,6 @@ def grpo_microbatch_train_step(
     per_token_loss, clip_dict = per_token_policy_loss(policy_log_probs, advantages,old_log_probs, loss_type,clip_eps)
     loss = aggregate_loss(per_token_loss, response_mask, aggregation, normalize_constant) / gradient_accumulation_steps
     loss.backward()
-    clip_fraction = torch.sum(clip_dict['clipped'].float())/ torch.sum(response_mask).item()
+    clip_fraction = (torch.sum(clip_dict['clipped'].float())/ torch.sum(response_mask)).item()
     return (loss, {'clip_fraction': clip_fraction})
     

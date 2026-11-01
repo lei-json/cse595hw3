@@ -19,6 +19,7 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     Must be numerically stable for n up to 1000 (do not form huge binomials).
     """
     # TODO: your code here
+
     raise NotImplementedError
 
 
