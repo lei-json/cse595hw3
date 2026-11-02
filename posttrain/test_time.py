@@ -19,8 +19,13 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     Must be numerically stable for n up to 1000 (do not form huge binomials).
     """
     # TODO: your code here
-
-    raise NotImplementedError
+    if (0<= c and c <= n and 1 <= k and k <= n):
+        prod = 1
+        for i in range(k):
+            prod *= (n-c-i)/(n-i)
+        return 1-prod
+    else:
+        raise ValueError("invalid params")
 
 
 def majority_vote(answers: Sequence[Optional[Hashable]]) -> Optional[Hashable]:
@@ -30,7 +35,20 @@ def majority_vote(answers: Sequence[Optional[Hashable]]) -> Optional[Hashable]:
     Returns None if every answer is None (or the list is empty).
     """
     # TODO: your code here
-    raise NotImplementedError
+    answers = [x for x in answers if x != None]
+    if (len(answers) == 0):
+        return None
+
+    common = 0
+    for answer in answers:
+        common = max(common, answers.count(answer))
+    for answer in answers:
+        if (answers.count(answer) == common):
+            return answer
+
+
+
+
 
 
 def select_by_confidence(scores: Sequence[Optional[float]]) -> int:
@@ -40,4 +58,8 @@ def select_by_confidence(scores: Sequence[Optional[float]]) -> int:
     Raise ValueError on an empty list.
     """
     # TODO: your code here
-    raise NotImplementedError
+    import math 
+    if not scores: 
+        raise ValueError("empty list")
+    scores = [float("-inf") if (x is None or math.isnan(x)) else x for x in scores]
+    return scores.index(max(scores))
