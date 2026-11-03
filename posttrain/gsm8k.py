@@ -75,4 +75,9 @@ def improved_prompt_template(question: str) -> list[dict]:
     <answer>NUMBER</answer> (or \\boxed{NUMBER}) so that extract_answer reads the right number.
     """
     # TODO: your code here
-    raise NotImplementedError
+    return [{
+        "role": "user",
+        "content": f"{question}\nShow your thinking using <think>THINKING<think> tags and verify your final answers are correct. Respond with only the final answer in the form <answer>NUMBER</answer>.",
+    }]
+
+
