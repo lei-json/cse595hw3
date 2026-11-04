@@ -126,7 +126,8 @@ def aggregate_loss(
         case "seq_mean":
             seq_sum = torch.sum(response_tokens, dim =-1)
             seq_size = torch.sum(response_mask, dim =-1)
-            batch_sum = torch.sum(seq_sum/ seq_size)
+            safe_division = torch.where(seq_size == 0, 0, seq_sum/seq_size)
+            batch_sum = torch.sum(safe_division, dim = -1)
             batch_size = torch.sum(seq_size != 0)
             return batch_sum / batch_size
         case "token_mean":
@@ -165,6 +166,10 @@ def grpo_microbatch_train_step(
     per_token_loss, clip_dict = per_token_policy_loss(policy_log_probs, advantages,old_log_probs, loss_type,clip_eps)
     loss = aggregate_loss(per_token_loss, response_mask, aggregation, normalize_constant) / gradient_accumulation_steps
     loss.backward()
-    clip_fraction = (torch.sum(clip_dict['clipped'].float())/ torch.sum(response_mask)).item()
+    num_response_tokens = torch.sum(response_mask)
+    if (num_response_tokens == 0):
+        clip_fraction = 0
+    else:
+        clip_fraction = (torch.sum(clip_dict['clipped'].float() * response_mask)/ num_response_tokens).item()
     return (loss, {'clip_fraction': clip_fraction})
     
