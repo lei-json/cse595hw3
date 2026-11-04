@@ -1,0 +1,28 @@
+{
+  "policy": "results/sft/final",
+  "prompts": "/home/jasonlei/cse595hw3/data/countdown_train.jsonl",
+  "val": "/home/jasonlei/cse595hw3/data/countdown_val.jsonl",
+  "out": "results/grpo",
+  "steps": 100,
+  "prompts_per_step": 32,
+  "group_size": 8,
+  "max_new_tokens": 256,
+  "temperature": 1.0,
+  "lr": 2e-06,
+  "micro_batch_size": 16,
+  "epochs_per_rollout_batch": 1,
+  "loss_type": "grpo_clip",
+  "clip_eps": 0.2,
+  "baseline": "mean",
+  "no_std_normalization": false,
+  "aggregation": "seq_mean",
+  "val_every": 20,
+  "grad_checkpointing": false,
+  "seed": 0,
+  "env": {
+    "torch": "2.13.0+cu130",
+    "cuda": true,
+    "gpu": "NVIDIA A40",
+    "slurm_job_id": "65190415"
+  }
+}
